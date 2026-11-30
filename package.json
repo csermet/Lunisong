@@ -1,0 +1,20 @@
+{
+  "name": "lunisong",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "codegen": "pnpm --filter @lunisong/schemas codegen",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "eslint": "10.7.0",
+    "typescript-eslint": "8.64.0"
+  }
+}

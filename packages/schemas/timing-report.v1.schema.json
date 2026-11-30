@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lunisong.local/schemas/timing-report.v1.schema.json",
+  "title": "LunisongTimingReportV1",
+  "description": "A listener's complaint, posted by the overlay when a key says the line on screen came EARLY or LATE, or that the lyrics are WRONG (POST /v1/reports/timing, the read key's auth, 30 a minute per key; 201 {id}, the same id for a retry of the same press: same key, source, kind and pressed_at). Stored as it came; it never changes a document by itself: an operator reads the reports and writes a per-song timing patch (song_overrides.timing_patch) or pins another lyrics record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "kind",
+    "position_ms",
+    "line_index",
+    "word_index",
+    "document",
+    "client",
+    "pressed_at"
+  ],
+  "properties": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "youtube",
+            "plex",
+            "upload"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "early",
+        "late",
+        "wrong_lyrics"
+      ],
+      "description": "early: the line came before the voice; late: after it (material for a timing patch). wrong_lyrics: this is not this song's text, or a section is not sung (material for the override's lyrics-record pin, never for a timing patch; line_index / word_index may be null)."
+    },
+    "position_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "The raw TRACK position at the key press: the overlay's display lead (its hidden base lead included) and the user's offset already removed; the server never adds or removes a lead again."
+    },
+    "line_index": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "The line on screen, null when none: an index into the server document's lines when document.origin is server; when it is lrclib, an index into the overlay's own parse of the lrclib sheet (NOT a server document index).",
+      "maximum": 100000
+    },
+    "word_index": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "The lit word within that line, null when none.",
+      "maximum": 100000
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "etag",
+        "pipeline_version",
+        "sync",
+        "origin"
+      ],
+      "properties": {
+        "etag": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "pipeline_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "sync": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "word",
+            "line",
+            null
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "server",
+            "lrclib"
+          ],
+          "description": "server: a processed document; lrclib: the overlay's own lrclib fallback."
+        }
+      }
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "offset_ms",
+        "effect_level"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "offset_ms": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000,
+          "description": "The user's timing offset in force (already removed from position_ms)."
+        },
+        "effect_level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        }
+      }
+    },
+    "pressed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the key was pressed (the client's clock, with its offset). The API refuses a time before 2020-01-01 or more than a day after its own clock (JSON Schema cannot state a date's range)."
+    }
+  }
+}

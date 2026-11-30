@@ -1,0 +1,41 @@
+{
+  "name": "lunisong-overlay",
+  "version": "0.34.0",
+  "license": "GPL-3.0-only",
+  "description": "Word-synced lyrics overlay for the music you are playing",
+  "homepage": "https://github.com/csermet/lunisong",
+  "author": "Caner Sermet <59228437+csermet@users.noreply.github.com>",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "dev": "node -e \"if(process.platform==='win32'){try{require('node:child_process').execSync('chcp 65001',{stdio:'ignore'})}catch{}}\" && electron-vite dev",
+    "build": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json && electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "fake-extension": "node scripts/fake-extension.mjs",
+    "dist:linux": "electron-vite build && electron-builder --linux",
+    "dist:win": "electron-vite build && electron-builder --win",
+    "dist:mac": "electron-vite build && electron-builder --mac"
+  },
+  "dependencies": {
+    "@lunisong/protocol": "workspace:*",
+    "ws": "8.21.0"
+  },
+  "devDependencies": {
+    "@lunisong/core": "workspace:*",
+    "@lunisong/schemas": "workspace:*",
+    "@lunisong/view": "workspace:*",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.0",
+    "@vitest/coverage-v8": "4.1.11",
+    "electron": "42.11.10",
+    "electron-builder": "26.15.6",
+    "electron-vite": "^5.0.0",
+    "pixi.js": "8.19.0",
+    "typescript": "^6.0.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.1.11"
+  }
+}

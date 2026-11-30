@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Lunisong",
+  "version": "0.1.18",
+  "description": "Sends YouTube Music now-playing state to the Lunisong lyrics overlay.",
+  "background": {
+    "service_worker": "src/sw/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/content/index.ts"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/main-world/media-session.ts"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://music.youtube.com/*"
+  ]
+}

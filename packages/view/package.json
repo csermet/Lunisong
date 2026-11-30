@@ -1,0 +1,19 @@
+{
+  "name": "@lunisong/view",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "description": "The Lunisong lyrics view, compiled (closed part; see LICENSE.md)",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./view.css": "./view.css"
+  },
+  "dependencies": {
+    "@lunisong/core": "workspace:*",
+    "pixi.js": "8.19.0"
+  }
+}

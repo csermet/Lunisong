@@ -1,0 +1,10 @@
+{
+  "source": { "type": "youtube", "id": "dQw4w9WgXcQ" },
+  "kind": "wrong_lyrics",
+  "position_ms": 61500,
+  "line_index": null,
+  "word_index": null,
+  "document": { "etag": "\"3f1c9a7be2d04411\"", "pipeline_version": "2.36.0", "sync": "word", "origin": "server" },
+  "client": { "version": "lunisong-overlay/0.33.0", "offset_ms": 0, "effect_level": "full" },
+  "pressed_at": "2026-11-24T21:16:40.003Z"
+}

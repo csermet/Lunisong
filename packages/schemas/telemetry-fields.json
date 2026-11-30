@@ -1,0 +1,81 @@
+{
+  "clock_stats": [
+    "anchor_n",
+    "deadband_n",
+    "deadband_p50_ms",
+    "deadband_p90_ms",
+    "reports",
+    "scope",
+    "seek_n",
+    "slew_max_ms",
+    "slew_n",
+    "slew_p50_ms",
+    "slew_p90_ms",
+    "snap_max_ms",
+    "snap_n",
+    "transport_max_ms",
+    "transport_negative",
+    "transport_over_cap",
+    "transport_p50_ms",
+    "transport_p90_ms",
+    "transport_p99_ms"
+  ],
+  "error": [
+    "code",
+    "message",
+    "scope"
+  ],
+  "lyrics_outcome": [
+    "attempt",
+    "latency_ms",
+    "line_count",
+    "pipeline_version",
+    "quality",
+    "recovered_after_s",
+    "retry_after_ms",
+    "source",
+    "speed_factor",
+    "stale",
+    "sync",
+    "upgraded",
+    "via"
+  ],
+  "position_anomaly": [
+    "action",
+    "delta_ms",
+    "duration_ms",
+    "position_ms",
+    "previous_duration_ms",
+    "reason",
+    "source",
+    "video_id"
+  ],
+  "session_start": [
+    "app_version",
+    "arch",
+    "chromium",
+    "display_count",
+    "display_size",
+    "effect_level",
+    "electron",
+    "extension_version",
+    "fill_style",
+    "os",
+    "os_version",
+    "server_host",
+    "theme_scope",
+    "timing_offset_ms"
+  ],
+  "track_changed": [
+    "artist",
+    "duration_ms",
+    "id_source",
+    "title",
+    "video_id"
+  ],
+  "watchdog": [
+    "cleared",
+    "elapsed_ms",
+    "reason"
+  ]
+}
